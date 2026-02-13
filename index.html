@@ -156,19 +156,11 @@ document.getElementById("yes").onclick=()=>{
 
 document.body.innerHTML=`
 <div class="valentine-page">
-<h1>🥰 You’re officially my Valentine ❤️</h1>
-
-<p>My Love,
-
-You didn’t just enter my life you changed it completely.
-Your smile gives me peace, your voice gives me comfort, and your presence makes everything feel right.
-
+<h1>🥰 My Valentine ❤️</h1>
+<p>My Love, You didn’t just enter my life you changed it completely. Your smile gives me peace, your voice gives me comfort, and your presence makes everything feel right.
 With you, even the simplest moments feel special. You are my safe place, my strength, and my greatest blessing. I may not promise a perfect life, but I promise to love you, support you, and stand beside you no matter what.
-
 You’re not just my Valentine today
 you’re my forever. ❤️💖</p>
-
-<h2 id="typed"></h2>
 
 <img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2M2d2FqeHIwbDJrM2dyd2x2Y2RmNmFuN2NvemU4eW1rbGhuenFhNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BOPz50G5Cf2Y5XS9Ba/giphy.gif" 
 width="250" 
@@ -188,7 +180,6 @@ Click Here ❤️
 </audio>
 `;
 
-typeMessage();
 fireworks();
 };
 
@@ -197,10 +188,9 @@ fireworks();
 function showShayari(){
 document.body.innerHTML=`
 <div class="valentine-page">
-<h1>❤️ Just For You ❤️</h1>
+<h1>💖 Just For You, My Love 💖</h1>
 
 <p>
-
 Kabhi socha nahi tha kisi ko itna chahunga,
 Har dua mein sirf tera hi naam launga.
 Tu meri aadat nahi, meri zarurat ban chuki hai,
@@ -210,7 +200,6 @@ Teri khamoshi bhi mujhse baatein karti hai,
 Teri saansein meri rooh ko chhoo jaati hain.
 Waqt ruk sa jaata hai jab tu paas hoti hai,
 Jaise meri duniya tujhmein hi samaa jaati hai. ❤️
-
 </p>
 
 <br><br>
@@ -249,21 +238,6 @@ f.style.setProperty("--y",(Math.random()*400-200)+"px");
 document.body.appendChild(f);
 setTimeout(()=>f.remove(),1000);
 }
-}
-
-
-// TYPING EFFECT
-function typeMessage(){
-const text="You are my favorite notification 💕";
-let i=0;
-function typing(){
-if(i<text.length){
-document.getElementById("typed").innerHTML+=text.charAt(i);
-i++;
-setTimeout(typing,60);
-}
-}
-typing();
 }
 
 </script>
