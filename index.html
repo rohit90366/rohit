@@ -20,6 +20,7 @@ display:flex;
 align-items:center;
 justify-content:center;
 overflow:hidden;
+color:white;
 }
 
 .container{
@@ -28,7 +29,6 @@ backdrop-filter:blur(10px);
 padding:40px 25px;
 border-radius:25px;
 text-align:center;
-color:white;
 box-shadow:0 0 30px rgba(0,0,0,.2);
 width:90%;
 max-width:350px;
@@ -74,6 +74,18 @@ left:50%;
 transform:translateX(-50%);
 }
 
+.valentine-page{
+text-align:center;
+margin-top:10vh;
+padding:20px;
+max-width:500px;
+}
+
+.valentine-page p{
+line-height:1.6;
+white-space:pre-line;
+}
+
 .heart{
 position:absolute;
 animation:float 6s linear infinite;
@@ -101,19 +113,12 @@ transform:translate(var(--x),var(--y));
 opacity:0;
 }
 }
-
-.valentine-page{
-text-align:center;
-color:white;
-margin-top:15vh;
-padding:20px;
-}
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="container" id="mainPage">
 <h1>💘 Will you be my Valentine? 💘</h1>
 
 <div class="buttons">
@@ -123,6 +128,7 @@ padding:20px;
 </div>
 
 <script>
+
 const noBtn=document.getElementById("no");
 
 function moveNo(){
@@ -144,11 +150,14 @@ noBtn.style.top=y+"px";
 noBtn.addEventListener("mouseover",moveNo);
 noBtn.addEventListener("touchstart",moveNo);
 
+
+// YES BUTTON
 document.getElementById("yes").onclick=()=>{
 
 document.body.innerHTML=`
 <div class="valentine-page">
 <h1>🥰 You’re officially my Valentine ❤️</h1>
+
 <p>My Love,
 
 You didn’t just enter my life you changed it completely.
@@ -158,18 +167,20 @@ With you, even the simplest moments feel special. You are my safe place, my stre
 
 You’re not just my Valentine today
 you’re my forever. ❤️💖</p>
+
 <h2 id="typed"></h2>
 
-<img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+<img src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExN2M2d2FqeHIwbDJrM2dyd2x2Y2RmNmFuN2NvemU4eW1rbGhuenFhNiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BOPz50G5Cf2Y5XS9Ba/giphy.gif" 
 width="250" 
 style="margin-top:20px;border-radius:20px;box-shadow:0 0 20px rgba(255,255,255,.6);">
 
 <br><br>
 
-<button onclick="location.reload()" 
+<button onclick="showShayari()" 
 style="padding:10px 25px;border:none;border-radius:25px;background:white;color:#ff003c;font-size:16px;cursor:pointer;">
-Start Again 💘
+Click Here ❤️
 </button>
+
 </div>
 
 <audio autoplay loop>
@@ -181,7 +192,40 @@ typeMessage();
 fireworks();
 };
 
-// Floating hearts
+
+// SHAYARI PAGE
+function showShayari(){
+document.body.innerHTML=`
+<div class="valentine-page">
+<h1>❤️ Just For You ❤️</h1>
+
+<p>
+
+Kabhi socha nahi tha kisi ko itna chahunga,
+Har dua mein sirf tera hi naam launga.
+Tu meri aadat nahi, meri zarurat ban chuki hai,
+Tere bina main adhoora hoon, ye sach kabhi na chhupaunga.
+
+Teri khamoshi bhi mujhse baatein karti hai,
+Teri saansein meri rooh ko chhoo jaati hain.
+Waqt ruk sa jaata hai jab tu paas hoti hai,
+Jaise meri duniya tujhmein hi samaa jaati hai. ❤️
+
+</p>
+
+<br><br>
+
+<button onclick="location.reload()" 
+style="padding:10px 25px;border:none;border-radius:25px;background:white;color:#ff003c;font-size:16px;cursor:pointer;">
+Back 💕
+</button>
+
+</div>
+`;
+}
+
+
+// FLOATING HEARTS
 setInterval(()=>{
 const heart=document.createElement("div");
 heart.className="heart";
@@ -192,7 +236,8 @@ document.body.appendChild(heart);
 setTimeout(()=>heart.remove(),6000);
 },300);
 
-// Fireworks
+
+// FIREWORKS
 function fireworks(){
 for(let i=0;i<80;i++){
 const f=document.createElement("div");
@@ -206,7 +251,8 @@ setTimeout(()=>f.remove(),1000);
 }
 }
 
-// Typing effect
+
+// TYPING EFFECT
 function typeMessage(){
 const text="You are my favorite notification 💕";
 let i=0;
@@ -219,6 +265,7 @@ setTimeout(typing,60);
 }
 typing();
 }
+
 </script>
 
 </body>
